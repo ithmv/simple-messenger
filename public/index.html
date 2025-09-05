@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Простой чат</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Простой чат</h1>
+
+      <!-- Auth section -->
+      <section id="auth" class="card">
+        <div class="tabs">
+          <button id="tab-login" class="tab active" type="button">Войти</button>
+          <button id="tab-register" class="tab" type="button">Регистрация</button>
+        </div>
+
+        <form id="login-form" class="form visible">
+          <label>Логин
+            <input name="username" autocomplete="username" required minlength="3" maxlength="20" />
+          </label>
+          <label>Пароль
+            <input name="password" type="password" autocomplete="current-password" required minlength="6" />
+          </label>
+          <button type="submit">Войти</button>
+          <p class="error" id="login-error"></p>
+        </form>
+
+        <form id="register-form" class="form">
+          <label>Логин
+            <input name="username" autocomplete="username" required minlength="3" maxlength="20" />
+          </label>
+          <label>Пароль
+            <input name="password" type="password" autocomplete="new-password" required minlength="6" />
+          </label>
+          <button type="submit">Создать аккаунт</button>
+          <p class="error" id="register-error"></p>
+        </form>
+      </section>
+
+      <!-- Chat section -->
+      <section id="chat" class="card hidden">
+        <header class="chat-header">
+          <div>
+            <div class="hello">Здравствуйте, <span id="me-name"></span>!</div>
+            <small>Комната: <span id="room-name">global</span></small>
+          </div>
+          <div class="chat-actions">
+            <input id="room-input" placeholder="имя комнаты" />
+            <button id="join-room" type="button">В комнату</button>
+            <select id="dm-select"></select>
+            <button id="open-dm" type="button">DM</button>
+
+            <button id="logout-btn" type="button">Выйти</button>
+          </div>
+        </header>
+
+<ul id="members" class="members"></ul>
+
+        <ul id="messages" class="messages"></ul>
+
+        <form id="message-form" class="message-form">
+          <input id="message-input" placeholder="Напишите сообщение..." maxlength="1000" />
+          <button type="submit">Отправить</button>
+        </form>
+      </section>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
