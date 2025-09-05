@@ -44,10 +44,15 @@
       <section id="chat" class="card hidden">
         <header class="chat-header">
           <div>
-            <div class="hello">Здравствуйте, <span id="me-name"></span>!</div>
+            <div class="hello">Здравствуйте, <span id="me-name"></span>! <label class="avatar-label"><input id="avatar-input" type="file" accept="image/*" hidden /><span class="avatar-btn">🖼️ Аватар</span></label></div>
             <small>Комната: <span id="room-name">global</span></small>
           </div>
           <div class="chat-actions">
+    <input id="search-input" placeholder="поиск..." />
+    <button id="search-btn" type="button">Найти</button>
+    <button id="show-pins" type="button">Пины</button>
+    <input id="file-input" type="file" hidden />
+    <button id="attach-btn" type="button">📎</button>
             <input id="room-input" placeholder="имя комнаты" />
             <button id="join-room" type="button">В комнату</button>
             <select id="dm-select"></select>
@@ -59,7 +64,10 @@
 
 <ul id="members" class="members"></ul>
 
-        <ul id="messages" class="messages"></ul>
+        <div id="pins" class="pins hidden"></div>
+<div class="load-more-wrap"><button id="load-more" type="button">Загрузить ещё</button></div>
+<ul id="messages" class="messages"></ul>
+<div id="typing" class="typing hidden"></div>
 
         <form id="message-form" class="message-form">
           <input id="message-input" placeholder="Напишите сообщение..." maxlength="1000" />
